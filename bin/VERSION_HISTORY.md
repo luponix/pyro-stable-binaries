@@ -5,6 +5,46 @@ If you run into bugs or other issues let me know in the Overload discord @luponi
 VERSION HISTORY
 
 
+Pyro 0.3.4
+==========
+
+New & Changed Features
+
+  * Audio buffer size
+      In the SOUND OPTIONS you can now configure the AUDIO BUFFER SIZE
+      (64 to 1024 samples). The smaller the buffer the lower the audio
+      latency. Use a larger buffer if the sound starts crackling.
+
+  * Audio latency test
+      In the SOUND OPTIONS you can now start an AUDIO LATENCY TEST to use a
+      microphone to measure the time from mouse click to audio playback.
+
+  * Impact marks
+      The scorch marks now fade after 15 seconds instead of 60.
+
+  * Server bots
+      The /KICKBOT command is removed. /KICK now also removes a bot.
+
+  * Big Source Code restructure
+      The olmod code is reorganized for easier maintaining and extending.
+      This touches almost every feature so if you encounter bugs let me know.
+
+  * Old game builds
+      Support for Overload builds older than 1.1.1886 is removed.
+
+Fixes
+
+  * Fixed the fast game start not being as quick as it should be in all
+    circumstances.
+  * Fixed a regression in pyro: INDIVIDUAL PLAYER COLORS now also colors the
+    player names in the kill feed.
+  * Fixed an old bug with the sound occlusion: Each 3D sound now starts once
+    instead of twice.
+  * The bot table in MATCH SETUP now scrolls with the mouse wheel.
+  * Fixed the chat key still being triggerable when interacting with the
+    "Add Bots" Menu in a multiplayer lobby.
+
+
 Pyro 0.3.3
 ==========
 
