@@ -5,6 +5,150 @@ If you run into bugs or other issues let me know in the Overload discord @luponi
 VERSION HISTORY
 
 
+Pyro 0.3.5
+==========
+
+New & Changed Features
+
+  * Lower input latency
+      Mouse, joystick and buttons are now read directly before the physics
+      step that uses them. Input takes effect one frame earlier.
+
+  * Lower network latency
+      Client and server now send packets immediately
+      and the server reads new packets directly before each physics step.
+
+  * Lower visual latency
+      New positions of other pilots' ships are drawn in the frame in which they
+      arrive instead of one frame later.
+
+  * More consistent frame pacing on clients / reduced CPU usage
+      Reduces the amount of created memory garbage from 1.8 MB/s to 0.25 MB/s
+      to reduce the frequency of frametime hitches caused by garbage collection.
+      Fixed items that lie still keeping the physics engine busy.
+      At high item counts this significantly reduces the CPU impact and improves frame pacing.
+
+  * Reduced server CPU load
+      Servers need about 58% less CPU time and ticks are spaced more evenly.
+
+      Disables a lot of features that should not run on the server:
+        UI, UI meshes, ship materials, lens flares, uconsole window
+        particle systems, lights and light flashes
+        renderers of ships, items and projectiles
+        camera shakes and other visual effects of ships
+        local input device processing, sound slots, impact marks
+
+         [measured on an i5-3470 with 16 bots]
+                                        0.3.4      0.3.5
+          CPU time, % of one core:
+            all threads                 66 %       28 %     -58%
+            busiest thread              44 %       18 %     -59%
+          memory usage                  735 MB     661 MB   -74 MB
+          context switches per second   10803      3531     -67%
+          packets sent per second       1528       1945     +27%
+          data sent                     843 KB/s   878 KB/s +4%
+          garbage                       3385 KB/s  900 KB/s -73%
+          garbage collections per min   6.3        1
+
+  * Server load indicator on clients
+      The pilot HUD now shows a small server CPU load indicator in the bottom right corner
+      when the server load goes above 90%.
+      This can be configured to OFF, ABOVE 90% (default) or ON in the COCKPIT & HUD OPTIONS.
+
+  * New option: PREDICT OWN ROTATION (off by default)
+      New option in the multiplayer options on the LAG COMPENSATION page.
+      Reduces input latency by up to 16.7 ms by extrapolating your ship's rotation one physics tick
+      ahead from its current turn speed, and drawing toward that instead of interpolating one tick behind.
+      Each prediction starts from the real rotation, so an error is blended out within the next tick.
+      Errors above 10° snap. Only the view and your shot direction use it.
+      Physics, server correction and client-side physics stay unchanged.
+
+  * Ping-independent respawn times
+      The client now tells the server early that it is ready, so the respawn is no
+      longer delayed by a full round trip.
+
+  * Postgame changes
+      Ships can now be visually destroyed after the match end without affecting the score count.
+      Supers now spawn in the postgame as well. No more teasing by the Siren.
+
+  * Added UI option for the reduced HUD command
+      The COCKPIT & HUD OPTIONS now have a REDUCED HUD option.
+      It hides the armor, energy and ammo bars and the powerup timers.
+      Before, this was only possible with the toggle_hud command.
+
+  * German translation
+      Completed and corrected the German translation of text added by olmod/Pyro.
+
+  * Packet loss display
+      The packet loss is shown next to the ping only if there is loss. -derhass
+
+  * XP display
+      The XP total is visible in multiplayer again. -derhass
+
+  * Graphics options
+      SKIP IDLE FX PASSES and COMBINE SHIP MESHES are now always on.
+
+  * Added a small performance report to the log
+      After each multiplayer match the game now writes a short report to the
+      output log that shows the worst hitches, to help find issues.
+
+  * Fixed item despawn sounds
+      Item despawn sounds never worked in multiplayer and only played on the server.
+      Adds a new network message to trigger the sound and the shrinking on the clients as well.
+
+Fixes
+
+  * Fixed a powerup staying invisible for a player after the server refused
+    the pickup.
+
+  * Fixed the singleplayer thunderbolt charge shake depending on the framerate.
+    The shake torque and frequency now match the behaviour at 60 Hz.
+
+  * Fixed the wrong rotation of other ships after packet loss. -derhass
+
+  * Autoselect: Fixed the HUD still showing the name of the old missile after
+    an automatic switch.
+
+  * Autoselect: Fixed the selection jumping between empty missiles when no
+    missile had ammo left.
+
+  * Fixed a bug that could reset the audio buffer size setting in some circumstances.
+
+  * Fixed a new pilot losing all mod settings at the next start.
+
+  * Fixed a failed level download blocking the level load forever.
+
+  * Only bots run by the server can now have the [n] BOT tag in their name.
+
+  * Fixed your own ship having no hull and no colliders after a replay.
+
+  * Autoselect: Fixed the HUD showing the name of the previous weapon or
+    missile.
+
+  * Fixed a new pilot starting with the autoselect, reduced HUD and hotkey
+    settings of the pilot that was active before.
+
+  * Fixed the camera shake in replays in free flight and third person.
+
+  * Fixed an error when a team change arrived for a player that is not in the
+    match.
+
+  * Removed the confirmation page when leaving an active replay.
+
+  * Changed the audio latency test to run at the set framerate and vsync choice
+    instead of switching to a fixed one.
+
+  * Fixed that short inputs could get lost at high framerates. This bug existed since the release of Overload.
+
+  * Fixed very short network packets being able to stop the lobby, the match
+    timer and the match end.
+
+  * The server now accepts loadout changes only from the player that they
+    belong to, and it rejects invalid loadout data.
+
+  * Fixed one client with wrong input packets stopping all players on a server.
+
+
 Pyro 0.3.4
 ==========
 
